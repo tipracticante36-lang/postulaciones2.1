@@ -1,0 +1,385 @@
+/* 
+   El selector universal (*) aplica estas reglas a TODOS los elementos de la página.
+   box-sizing: border-box asegura que los paddings (márgenes internos) no ensanchen las cajas.
+*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Configuración básica de la estructura del documento */
+html,
+body {
+    margin: 0;         /* Elimina márgenes blancos por defecto del navegador */
+    min-height: 100%;  /* Garantiza que el fondo ocupe toda la pantalla disponible */
+}
+
+/* Estilos para el fondo y la alineación total */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia y moderna */
+    background-color: #f4f6f9; /* Color de fondo gris claro, descansa la vista */
+    color: #1f2937;            /* Color del texto principal (gris oscuro, casi negro) */
+    display: flex;             /* Activa el contenedor flexible para alinear cosas adentro */
+    justify-content: center;   /* Centra la tarjeta del formulario horizontalmente */
+    align-items: center;       /* Centra la tarjeta del formulario verticalmente */
+    padding: 20px;             /* Espacio de seguridad por si la pantalla es muy chica */
+    min-height: 100vh;         /* Fuerza a que el cuerpo mida al menos el alto total del monitor */
+}
+
+/* La tarjeta blanca que envuelve al formulario */
+.contenedor {
+    width: 100%;               /* Se estira en pantallas pequeñas */
+    max-width: 520px;          /* No permite que la tarjeta mida más de 520px en computadoras */
+    background-color: #ffffff; /* Fondo blanco puro para contrastar */
+    border-radius: 18px;       /* Bordes muy redondeados modernos estilo app actual */
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08); /* Sombra suave para dar efecto flotante */
+    padding: 32px;             /* Espaciado interno generoso entre los bordes y el contenido */
+    text-align: center;        /* Centra el título y el subtítulo inicial */
+}
+
+/* Título dinámico */
+.contenedor h2 {
+    margin-bottom: 10px;       /* Despeja el espacio con el texto de abajo */
+    font-size: clamp(1.5rem, 2vw, 2rem); /* Escala el tamaño de letra según el monitor */
+}
+
+/* Párrafo descriptivo */
+.contenedor p {
+    margin-bottom: 24px;       /* Espacio de separación antes de que inicien los inputs */
+    color: #4b5563;            /* Gris intermedio para que sea secundario */
+    line-height: 1.6;          /* Separación cómoda entre líneas de texto */
+}
+
+/* Estructura del formulario */
+.formulario {
+    width: 100%;               /* Ocupa todo el ancho disponible del contenedor */
+}
+
+/* El bloque contenedor de cada pregunta del formulario */
+.grupo-campo {
+    display: flex;             /* Permite acomodar la etiqueta arriba y el input abajo */
+    flex-direction: column;    /* Coloca los elementos uno debajo del otro */
+    align-items: stretch;      /* Hace que el input se estire a los lados uniformemente */
+    gap: 10px;                 /* Espaciado exacto de 10px entre la etiqueta y el input */
+    margin-bottom: 18px;       /* Separación con el siguiente bloque de preguntas */
+    text-align: left;          /* Alinea los textos de las etiquetas a la izquierda */
+}
+
+/* Estilo de los textos de las etiquetas (ej: "Nombre completo") */
+.grupo-campo label {
+    font-weight: 600;          /* Texto seminegrita para destacar */
+}
+
+/* Diseño unificado para cajas de texto e inputs de archivos y áreas de texto */
+.grupo-campo input,
+.grupo-campo textarea {
+    width: 100%;               /* Se adaptan al ancho del contenedor */
+    padding: 14px 16px;        /* Espacio interno amplio para que sea cómodo escribir */
+    border: 1px solid #d1d5db; /* Borde gris sutil */
+    border-radius: 12px;       /* Bordes redondeados elegantes */
+    background: #f9fafb;       /* Fondo ligeramente grisáceo */
+    font-size: 1rem;           /* Tamaño de texto estándar */
+    font-family: inherit;      /* Obliga al textarea a usar la misma letra del body */
+    resize: vertical;          /* El textarea solo se puede estirar hacia abajo, no rompe el diseño */
+}
+
+/* Efecto visual animado cuando haces clic dentro de un campo para escribir */
+.grupo-campo input:focus,
+.grupo-campo textarea:focus {
+    outline: none;             /* Elimina el borde azul feo que pone Chrome por defecto */
+    border-color: #6366f1;     /* Cambia el borde a un color morado/índigo estético */
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12); /* Crea un halo/brillo suave morado alrededor */
+}
+
+/* Diseño del botón de Enviar */
+button {
+    width: 100%;               /* Botón ancho e imponente */
+    padding: 14px 16px;        /* Mismo grosor que los inputs para mantener simetría */
+    border: none;              /* Elimina bordes rústicos nativos */
+    border-radius: 12px;       /* Bordes redondeados idénticos a los inputs */
+    background-color: #191385; /* Color morado llamativo para invitar al clic */
+    color: #ffffff;            /* Texto blanco brillante */
+    font-size: 1rem;
+    font-weight: 700;          /* Texto en negrita pesada */
+    cursor: pointer;           /* Cambia el cursor a una mano al pasar por encima */
+    transition: background-color 0.2s ease; /* Suaviza el cambio de color al pasar el mouse */
+}
+
+/* Cambio de color cuando el usuario posiciona el puntero sobre el botón */
+button:hover {
+    background-color: #4f43d4; /* Morado un poco más oscuro */
+}
+
+/* Reglas de diseño responsivo exclusivas para teléfonos móviles muy pequeños */
+@media (max-width: 480px) {
+    .contenedor {
+        padding: 24px;         /* Reduce los espacios internos para ganar pantalla */
+    }
+
+    button,
+    .grupo-campo input,
+    .grupo-campo textarea {
+        font-size: 0.98rem;    /* Reduce un toque la letra para que quepa bien todo */
+    }
+}
+
+/* Estilo para la alerta de éxito al final de style.css */
+.alerta-exito {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+/* Estilos tarjeta flotante contraseña */
+.contenedor-password { position: relative; }
+.caja-requisitos {
+display: none;  position: absolute; top: 100%; left: 0; width: 100%;  background: #ffffff; 
+border: 1px solid #cbd5e1; box-shadow: 0 10px 25px rgba(0,0,0,0.1);  border-radius: 8px;  padding: 12px; margin-top: 5px; z-index: 10; box-sizing: border-box;
+}
+.titulop {margin: 0 0 8px 0; font-size: 0.8rem; font-weight: bold; color: #000000;}
+.requisitos-password { list-style: none; padding: 0; margin: 0; font-size: 0.8rem; }
+.requisitos-password li { color: #dc2626; margin-bottom: 6px; transition: color 0.3s ease; display: flex; align-items: center; gap: 6px; }
+.requisitos-password li.valido { color: #064e3b; font-weight: 500; }
+.requisitos-password li svg { flex-shrink: 0; }
+
+  .contenedor-terminos {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .opcion-check {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        /* Hace que el checkbox sea más grande y fácil de tocar en celulares */
+        .opcion-check input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .texto-politicas {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .texto-politicas a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        /* Botón optimizado para dedos (área de toque alta) */
+        .btn-enviar {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            /* Evita el retraso de clic en algunos navegadores móviles antiguos */
+            touch-action: manipulation; 
+        }
+
+        /* Estado cuando el botón está deshabilitado */
+        .btn-enviar:disabled {
+            background-color: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+        }
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px; /* Margen externo para que en celulares no pegue contra los bordes */
+}
+
+/* Contenedor principal responsivo */
+.contenedor {
+    background: #ffffff;
+    width: 100%;
+    max-width: 550px; /* Ancho ideal en PC, se adapta al 100% en móviles */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #1f2937;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.subtitulo {
+    font-size: 0.9rem;
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Estructura de campos */
+.grupo-campo {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+/* Inputs, Textareas y Selects normales */
+input[type="text"],
+input[type="email"],
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ESTILO CLAVE PARA LOS SELECTS MÚLTIPLES EN CELULARES */
+.select-multiple {
+    width: 100%;
+    height: 140px; /* Altura óptima para ver 4 opciones sin hacer scroll infinito */
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    outline: none;
+}
+
+.select-multiple:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Espaciado interno para las opciones del select en dispositivos táctiles */
+.select-multiple option {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.select-multiple option:last-child {
+    border-bottom: none;
+}
+
+/* Texto de ayuda responsivo */
+.helper-text {
+    display: block;
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 6px;
+    line-height: 1.3;
+}
+
+/* Estilo para el campo de términos y condiciones */
+.opcion-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+.opcion-check input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: #4f46e5;
+}
+
+.texto-politicas {
+    font-size: 0.85rem;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+.texto-politicas a {
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.texto-politicas a:hover {
+    text-decoration: underline;
+}
+
+/* Botón de envío adaptado al tacto de celulares */
+.submit-btn {
+    width: 100%;
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #4338ca;
+}
+
+.submit-btn:active {
+    background-color: #3730a3;
+}
+
+/* Media Query para celulares muy pequeños (iPhone SE, dispositivos compactos) */
+@media (max-width: 480px) {
+    .contenedor {
+        padding: 15px 10px;
+        border-radius: 0; /* Ocupa todo el ancho visualmente en pantallas ultra pequeñas */
+        box-shadow: none;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+}
